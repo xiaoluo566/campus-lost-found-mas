@@ -1,0 +1,18 @@
+﻿﻿模块编号,交付项名称,是否智能体模块,成员A(组长/架构/AI)%,成员B(后端/数据/配置)%,成员C(前端/测试经理)%,合计%,主要产出与验收依据
+M1,选题规划、开发规范与UML建模文档,否,5,0,0,5,README与docs/01~06完整通过评审
+M2,核心架构、用户认证与ORM持久化底座,否,7,0,0,7,app/core、domain、infrastructure与auth接口全通
+M3,多智能体协商核心引擎(4-Agent+混合匹配+议价+仲裁),是,16,0,0,16,Pure OOP 4-Agent协同与博弈闭环
+M4,可选LLM结构化适配器与SQLite缓存降级模块,是,4,0,0,4,OfflineHeuristic与OpenAICompatible适配器+llm_cache
+M5,协商API服务层与智能体基准评测套件,是,4,0,0,4,negotiation_router与Top-1>=85%/拦截>=90%基准测试
+M6,前端工程脚手架、Docker Compose与一键启动脚本,否,8,0,0,8,frontend契约脚手架、docker-compose与seed_demo脚本
+M7,失物招领全量CRUD、条件检索与状态流转后端,否,0,9,0,9,items全量接口与item_write_repo实现
+M8,私有防伪特征录入校验与图片上传管理,否,0,6,0,6,private_features隔离保护与图片安全上传
+M9,智能体事件总线接入、管理员升级复核与审计日志,是,0,4,0,4,DomainEventBus处理器、admin_router与audit_logs
+M10,站内通知、校园统计接口与仓库配置/数据维护,否,0,9,0,9,notifications/stats接口与B模块单元测试
+M11,React全站核心页面(登录/广场/发布/通知/管理台),否,0,0,12,12,Pages与公共UI组件完整实现
+M12,多智能体协商可视化工作台与交互联调,是,0,0,2,2,NegotiationStudioPage逐轮轨迹与评分可视化
+M13,黑盒与E2E自动化测试及全队测试报告汇总(A/B自测白盒),否,0,0,7,7,docs/test-report.md、E2E脚本及白盒结果汇总
+M14,用户使用手册、<=3分钟演示视频与10~13页答辩PPT,否,0,0,7,7,10~13页PPT、含智能体决策录屏及终稿材料整理
+SUMMARY_AGENT,智能体模块小计,是,24,4,2,30,满足课程纲要智能体模块单独列项且权重30%
+SUMMARY_NON_AGENT,非智能体工程模块小计,否,20,24,26,70,覆盖需求、UML、数据库、UI、测试、部署与汇报
+TOTAL,团队总贡献量合计,全部,44,28,28,100,A=44%(含Agent 24%) B=28%(含Agent 4%) C=28%(含Agent 2%);终稿转正式xlsx补姓名学号与Excel公式
