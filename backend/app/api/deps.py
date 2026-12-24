@@ -16,6 +16,7 @@ from app.infrastructure.repositories.negotiation_repo import NegotiationReposito
 from app.infrastructure.repositories.user_repo import UserRepository
 from app.services.auth_service import AuthService
 from app.services.negotiation_service import AgentService, NegotiationService
+from app.services.item_service import ItemService
 
 
 def get_db(request: Request) -> Iterator[Session]:
@@ -56,6 +57,11 @@ def get_negotiation_service(request: Request, db: Database) -> NegotiationServic
                               request.app.state.bus, MultiAgentNegotiationOrchestrator())
 
 
+def get_item_service(db: Database, settings: Config) -> ItemService:
+    return ItemService(db, settings.upload_dir, settings.max_upload_bytes)
+
+
 CurrentUser = Annotated[UserEntity, Depends(get_current_user)]
 Agents = Annotated[AgentService, Depends(get_agent_service)]
 Negotiations = Annotated[NegotiationService, Depends(get_negotiation_service)]
+Items = Annotated[ItemService, Depends(get_item_service)]
