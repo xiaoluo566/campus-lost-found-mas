@@ -1,12 +1,13 @@
 from fastapi import APIRouter
 
+from app.schemas.common import ApiResponse
+from app.schemas.stats_schema import StatsOverviewDTO
 from app.services.stats_service import StatsService
+from .deps import Database
 
 router = APIRouter(prefix="/stats", tags=["stats"])
 
-# TODO(Member B) 接入正式请求校验、权限控制和响应模型。
 
-
-@router.get("/overview", status_code=501)
-def overview() -> None:
-    StatsService.unavailable()
+@router.get("/overview")
+def overview(db: Database) -> ApiResponse[StatsOverviewDTO]:
+    return ApiResponse(data=StatsService(db).overview())
